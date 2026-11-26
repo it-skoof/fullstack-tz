@@ -1,0 +1,1 @@
+export const formatRub = (value: number) => Intl.NumberFormat('ru-Ru', {currency: 'RUB', style: "currency"}).format(value);

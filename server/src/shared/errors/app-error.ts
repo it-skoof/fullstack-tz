@@ -1,0 +1,19 @@
+export class AppError extends Error {
+  constructor(
+    public readonly statusCode: number,
+    message: string,
+    public readonly code: string,
+  ) {
+    super(message);
+    this.name = 'AppError';
+  }
+}
+
+export const notFound = (entity: string) =>
+  new AppError(404, `${entity} not found`, 'NOT_FOUND');
+
+export const conflict = (message: string) =>
+  new AppError(409, message, 'CONFLICT');
+
+export const badRequest = (message: string) =>
+  new AppError(400, message, 'BAD_REQUEST');
